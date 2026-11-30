@@ -3,23 +3,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { posts } from "@/content/posts";
+import { topQuestions } from "@/content/top-questions";
 
-// 10 câu hỏi hay gặp nhất, lấy từ FAQ của các bài viết (sửa câu trả lời trong content/posts/index.ts).
-const TOP = [
-  "Cấy tóc có đau không?",
-  "Cấy tóc tự thân là gì?",
-  "Cấy tóc bao nhiêu tiền một nang?",
-  "Cấy tóc xong có phải nghỉ làm không?",
-  "Sau cấy tóc bao lâu được đội mũ bảo hiểm?",
-  "Sau cấy tóc bao lâu thì tự gội đầu được?",
-  "Rụng sốc sau cấy tóc kéo dài bao lâu?",
-  "Rụng sốc có phải là cấy hỏng không?",
-  "Sau cấy tóc bao lâu thì tóc mọc lại?",
-  "Bao lâu thì tóc cấy nhìn ổn?",
-];
-
+// Câu hỏi lấy từ content/top-questions.ts, câu trả lời từ FAQ của các bài viết.
 // Câu nào trùng ở nhiều bài thì lấy bài mới nhất
-const faqs = TOP.flatMap((q) => {
+const faqs = topQuestions.flatMap((q) => {
   const post = [...posts].sort((a, b) => b.date.localeCompare(a.date)).find((p) => p.faq.some((f) => f.q === q));
   const item = post?.faq.find((f) => f.q === q);
   return post && item ? [{ ...item, slug: post.slug }] : [];

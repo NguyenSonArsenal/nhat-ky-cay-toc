@@ -185,7 +185,7 @@ export default function ContactPage() {
           </Link>
         </div>
         <div className="mt-10">
-          <PostGrid posts={sortedPosts().slice(0, 3)} />
+          <PostGrid posts={sortedPosts().slice(0, 4)} />
         </div>
       </section>
 

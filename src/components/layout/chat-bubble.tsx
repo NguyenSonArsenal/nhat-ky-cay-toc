@@ -6,6 +6,7 @@ import { site, zaloUrl } from "@/config/site";
 // Cụm nút liên hệ nổi bên phải màn hình (giống caubethoathoi.com nhưng đặt bên phải):
 // Zalo, TikTok, Facebook, gọi điện. Có vòng sóng lan ra để gây chú ý, rê chuột hiện nhãn.
 // Font Awesome không có icon Zalo nên nút Zalo ghi chữ.
+// Máy tính: nằm trên nút "Lên đầu trang" và nút "Hỏi trợ lý AI" ở góc dưới.
 const contacts = [
   { href: zaloUrl, label: "Chat Zalo với mình", icon: null, external: true },
   { href: site.tiktok, label: "Xem TikTok của mình", icon: faTiktok, external: true },
@@ -15,7 +16,7 @@ const contacts = [
 
 export function ChatBubble() {
   return (
-    <ul className="fixed right-3.5 bottom-[8.5rem] z-40 flex flex-col gap-2 md:right-[22px] md:bottom-[4.5rem]">
+    <ul className="fixed right-3.5 bottom-[8.5rem] z-40 flex flex-col gap-2 md:right-[22px] md:bottom-[8rem]">
       {contacts.map((c, i) => (
         <li key={c.label}>
           <a

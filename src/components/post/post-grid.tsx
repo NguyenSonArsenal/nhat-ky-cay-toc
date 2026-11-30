@@ -6,12 +6,12 @@ import { ViewCount } from "@/components/post/view-count";
 import { Pagination } from "@/components/ui/pagination";
 import { PhotoSlot } from "@/components/ui/photo-slot";
 import { coverPosition, type PostMeta } from "@/content/posts";
-import { formatDate, getReadingMinutes } from "@/lib/post-source";
+import { formatDate } from "@/lib/post-source";
 import { tagHref } from "@/lib/tags";
 
-const grid = "grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3";
+const grid = "grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4";
 
-// Lưới bài viết kiểu tkdodo.eu/blog: ảnh bìa, ngày + thời gian đọc, tiêu đề, tag.
+// Lưới bài viết kiểu tkdodo.eu/blog: ảnh bìa, ngày + lượt xem, tiêu đề, tag. 4 bài một hàng.
 // paginate: chia trang ở dưới lưới (trang Blog, trang tag); bỏ trống thì hiện hết.
 export function PostGrid({
   posts,
@@ -23,7 +23,7 @@ export function PostGrid({
   paginate?: boolean;
 }) {
   const items = [
-    ...posts.map((p, i) => <PostCard key={p.slug} post={p} eager={i < 3} />),
+    ...posts.map((p, i) => <PostCard key={p.slug} post={p} eager={i < 4} />),
     ...upcoming.map((title) => <UpcomingCard key={title} title={title} />),
   ];
 
@@ -40,7 +40,7 @@ function PostCard({ post: p, eager }: { post: PostMeta & { pinned?: boolean }; e
             src={p.cover}
             alt={p.coverAlt}
             fill
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
+            sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 92vw"
             className="object-cover transition duration-300 group-hover:scale-105"
             style={{ objectPosition: coverPosition(p.cover) }}
             loading={eager ? "eager" : "lazy"}
@@ -50,7 +50,6 @@ function PostCard({ post: p, eager }: { post: PostMeta & { pinned?: boolean }; e
         <span className="mt-3 flex justify-between gap-2 text-sm text-muted">
           <span>{formatDate(p.date)}</span>
           <ViewCount slug={p.slug} />
-          <span>{getReadingMinutes(p.slug)} phút đọc</span>
         </span>
         <span className="mt-1.5 block text-sm leading-snug font-bold text-ink">{p.title}</span>
       </Link>

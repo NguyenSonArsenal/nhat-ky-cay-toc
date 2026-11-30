@@ -2,6 +2,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import type { Metadata } from "next";
 import { Dancing_Script, Inter } from "next/font/google";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { ChatBubble } from "@/components/layout/chat-bubble";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileCtaBar />
         <ChatBubble />
+        <ChatWidget />
         <ScrollToTop />
       </body>
     </html>
