@@ -25,8 +25,9 @@ export function Honest() {
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {points.map((p, i) => (
             <article key={p.title} className="rounded-2xl border-t-4 border-primary bg-white p-6 shadow-sm">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-primary font-bold text-white">{i + 1}</span>
-              <h3 className="mt-4 font-bold text-ink">{p.title}</h3>
+              <h3 className="text-ink">
+                {i + 1}. {p.title}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed">{p.text}</p>
             </article>
           ))}

@@ -1,5 +1,5 @@
 import { faFacebookF, faTiktok } from "@fortawesome/free-brands-svg-icons";
-import { faBolt, faChevronDown, faCommentDots, faListUl, faTicket } from "@fortawesome/free-solid-svg-icons";
+import { faBolt, faChevronDown, faCommentDots, faTicket } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,22 +7,37 @@ import type { Faq, PostMeta } from "@/content/posts";
 import { contactUrl, site, zaloUrl } from "@/config/site";
 import type { TocItem } from "@/lib/post-source";
 
-// Mục lục, mở sẵn, bấm để thu gọn (không cần JavaScript)
+// Đánh số mục lục: h2 là 1., 2.; h3 nằm dưới h2 là 1.1., 1.2.
+function numberToc(items: TocItem[]) {
+  let h2 = 0;
+  let h3 = 0;
+  return items.map((t) => {
+    if (t.level === 3) h3++;
+    else [h2, h3] = [h2 + 1, 0];
+    return { ...t, num: t.level === 3 ? `${h2}.${h3}.` : `${h2}.` };
+  });
+}
+
+// Mục lục kiểu cellphones.com.vn: nền xám nhạt, mục đánh số, nút Ẩn/Hiện bên phải.
+// Mở sẵn, bấm để thu gọn (không cần JavaScript)
 export function Toc({ items }: { items: TocItem[] }) {
+  const numbered = numberToc(items);
+
   return (
-    <details open className="group rounded-2xl border border-primary/15 bg-primary-soft/70 px-6 py-5">
+    <details open className="group rounded-lg bg-ink/5 px-4 py-3">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-        <span className="flex items-center gap-2 text-xl font-bold text-primary">
-          <FontAwesomeIcon icon={faListUl} className="text-base" />
-          Mục lục bài viết
+        <span className="text-lg font-semibold text-ink">Mục lục</span>
+        <span className="inline-flex items-center gap-1 text-sm text-ink">
+          <span className="group-open:hidden">Hiện</span>
+          <span className="hidden group-open:inline">Ẩn</span>
+          <FontAwesomeIcon icon={faChevronDown} className="text-[10px] transition group-open:rotate-180" />
         </span>
-        <FontAwesomeIcon icon={faChevronDown} className="text-sm text-primary transition group-open:rotate-180" />
       </summary>
-      <ol className="mt-4 space-y-2.5 text-[15px]">
-        {items.map((t) => (
+      <ol className="mt-2 space-y-1.5 text-sm leading-snug">
+        {numbered.map((t) => (
           <li key={t.id} className={t.level === 3 ? "pl-5" : ""}>
-            <a href={`#${t.id}`} className="font-medium text-body hover:text-primary">
-              {t.text}
+            <a href={`#${t.id}`} className="text-ink">
+              {t.num} {t.text}
             </a>
           </li>
         ))}
@@ -33,12 +48,12 @@ export function Toc({ items }: { items: TocItem[] }) {
 
 export function Tldr({ points }: { points: string[] }) {
   return (
-    <section className="mt-8 rounded-2xl border-l-4 border-primary bg-white px-6 py-5 shadow-sm">
-      <h2 className="flex items-center gap-2 text-xl font-bold text-primary">
+    <section className="mt-8 rounded-2xl border-l-4 border-ink bg-white px-6 py-5 shadow-sm">
+      <h2 className="flex items-center gap-2 text-xl font-bold text-ink">
         <FontAwesomeIcon icon={faBolt} className="text-base" />
         Tóm tắt nhanh
       </h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-relaxed marker:text-primary">
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-snug marker:text-ink">
         {points.map((p) => (
           <li key={p}>{p}</li>
         ))}
@@ -51,16 +66,16 @@ export function Tldr({ points }: { points: string[] }) {
 export function FaqList({ items }: { items: Faq[] }) {
   return (
     <section id="faq" className="mt-10 scroll-mt-28">
-      <h2 className="mb-4 text-2xl font-bold text-ink md:text-[28px]">Câu hỏi anh em hay hỏi</h2>
+      <h2 className="mb-4 text-xl font-bold text-ink">Câu hỏi anh em hay hỏi</h2>
       <div className="divide-y divide-line border-y border-line">
         {items.map((f, i) => (
-          <details key={f.q} className="group py-3">
+          <details key={f.q} className="group py-2">
             <summary className="flex cursor-pointer list-none items-start gap-4 [&::-webkit-details-marker]:hidden">
-              <span className="text-2xl leading-none font-bold text-primary">{i + 1}</span>
-              <span className="flex-1 text-[17px] font-semibold text-ink">{f.q}</span>
-              <span className="text-xl leading-none text-ink transition group-open:rotate-45">+</span>
+              <span className="w-5 shrink-0 text-sm leading-6 text-ink">{i + 1}</span>
+              <span className="flex-1 text-sm leading-6 text-ink">{f.q}</span>
+              <span className="text-xl leading-6 text-ink transition group-open:rotate-45">+</span>
             </summary>
-            <p className="mt-3 pl-10 text-[16px] leading-relaxed">{f.a}</p>
+            <p className="mt-1 pb-1 pl-9 text-sm leading-relaxed">{f.a}</p>
           </details>
         ))}
       </div>
@@ -111,23 +126,23 @@ export function RelatedSidebar({ posts }: { posts: PostMeta[] }) {
   return (
     <div className="space-y-6 lg:sticky lg:top-24">
       {posts.length > 0 && (
-        <div className="rounded-3xl bg-gradient-to-b from-primary-soft to-paper p-6">
-          <p className="text-2xl font-bold text-primary">Bài viết liên quan</p>
-          <ul className="mt-5 space-y-4">
+        <div className="rounded-xl bg-gradient-to-b from-primary-soft to-paper p-2">
+          <p className="text-xl font-bold text-ink">Bài viết liên quan</p>
+          <ul className="mt-3 space-y-2.5">
             {posts.map((p) => (
               <li key={p.slug}>
                 <Link href={`/bai-viet/${p.slug}`} className="group flex items-center gap-3">
                   <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-white">
                     <Image src={p.cover} alt={p.coverAlt} fill sizes="64px" className="object-cover" />
                   </span>
-                  <span className="text-[15px] leading-snug font-medium text-ink group-hover:text-primary">{p.title}</span>
+                  <span className="text-sm leading-snug text-ink">{p.title}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       )}
-      <div className="rounded-3xl border-2 border-dashed border-primary bg-white p-6 text-center">
+      <div className="rounded-xl border-2 border-dashed border-primary bg-white p-2 text-center">
         <FontAwesomeIcon icon={faTicket} className="text-3xl text-primary" />
         <p className="mt-2 text-lg font-extrabold text-ink">
           Mã giảm <span className="text-primary">{site.discount}</span>
@@ -140,7 +155,7 @@ export function RelatedSidebar({ posts }: { posts: PostMeta[] }) {
           href={contactUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-primary bg-white px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary-soft"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-primary bg-white px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary-soft"
         >
           <FontAwesomeIcon icon={faCommentDots} />
           Nhắn mình lấy mã

@@ -13,6 +13,12 @@ const stats = [
   { label: "Phòng khám", value: site.doctor || PENDING },
 ];
 
+// Mốc đã qua xếp mới nhất lên đầu; mốc sắp tới / còn xa để cuối
+const ordered = [
+  ...milestones.filter((m) => m.status === "done").reverse(),
+  ...milestones.filter((m) => m.status !== "done"),
+];
+
 export function Journey() {
   return (
     <section id="hanh-trinh" className="mx-auto max-w-6xl px-4 pb-12">
@@ -22,17 +28,17 @@ export function Journey() {
       />
       <dl className="mt-8 grid gap-3 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className="flex flex-wrap justify-between gap-x-1.5 rounded-xl border border-line bg-paper px-4 py-3 text-sm font-bold">
+          <div key={s.label} className="flex flex-wrap justify-between gap-x-1.5 rounded-xl border border-line bg-paper px-4 py-3 text-sm">
             <dt className="text-ink">{s.label}:</dt>
-            <dd className="text-primary">{s.value}</dd>
+            <dd className="text-ink">{s.value}</dd>
           </div>
         ))}
       </dl>
       <ol className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        {milestones.map((m) => (
+        {ordered.map((m) => (
           <li
             key={m.label}
-            className={`relative flex flex-col rounded-2xl border bg-white p-3 ${
+            className={`relative flex flex-col rounded-xl border bg-white p-2 ${
               m.status === "next" ? "border-primary ring-2 ring-primary-soft" : "border-line"
             } ${m.status === "upcoming" ? "opacity-60" : ""}`}
           >
@@ -54,17 +60,7 @@ export function Journey() {
               <span className="text-xs text-muted">{m.date}</span>
             </p>
             <p className="mt-1 text-sm font-medium">{m.stage}</p>
-            {m.note && <p className="mt-1 text-xs italic leading-relaxed text-muted">“{m.note}”</p>}
-            {m.video && (
-              <TikTokVideo
-                url={m.video}
-                title={`Nhật ký cấy tóc ${m.label.toLowerCase()}`}
-                className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 text-xs font-semibold text-primary hover:underline"
-              >
-                <FontAwesomeIcon icon={faPlay} className="text-[10px]" />
-                Xem video
-              </TikTokVideo>
-            )}
+            {m.note && <p className="mt-1 text-xs italic leading-relaxed text-muted">{m.note}</p>}
           </li>
         ))}
       </ol>

@@ -10,8 +10,8 @@ export const site = {
   author: "Sơn",
   nickname: "Sơn Arsenal",
   surgeryDate: "27/04/2026",
-  currentMonth: 6,
-  nextUpdate: "27/10/2026",
+  currentMonth: 7,
+  nextUpdate: "27/01/2027",
 
   clinic: "Phòng khám bác sĩ Duy Thành",
   doctor: "Bác sĩ Duy Thành",

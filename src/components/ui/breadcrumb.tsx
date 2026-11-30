@@ -12,7 +12,7 @@ export function Breadcrumb({ items, className = "" }: { items: Crumb[]; classNam
           <li key={c.label} className="flex min-w-0 items-center gap-1.5">
             {i > 0 && <FontAwesomeIcon icon={faChevronRight} className="text-[8px] opacity-60" />}
             {c.href ? (
-              <Link href={c.href} className="hover:underline">
+              <Link href={c.href} className="hover:text-primary">
                 {c.label}
               </Link>
             ) : (

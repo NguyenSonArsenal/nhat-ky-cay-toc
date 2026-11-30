@@ -110,8 +110,8 @@ function PageButton({
       aria-current={active ? "page" : undefined}
       className={`inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-lg border px-2.5 text-sm transition disabled:pointer-events-none disabled:opacity-35 ${
         active
-          ? "border-primary bg-primary-soft font-bold text-primary"
-          : "border-line bg-white font-medium text-ink hover:border-primary hover:text-primary"
+          ? "border-ink bg-ink text-white"
+          : "border-line bg-white text-ink hover:border-ink"
       }`}
     >
       {children}

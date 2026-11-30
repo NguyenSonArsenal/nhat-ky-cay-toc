@@ -25,7 +25,7 @@ export function Hero() {
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl">
             Hành trình cấy tóc <span className="text-primary">của {site.author}</span>
           </h1>
-          <p className="mt-5 text-base leading-relaxed font-medium text-ink md:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-ink md:text-lg">
             Mình đã thoát hói thành công nhờ phương pháp cấy tóc tự thân {site.grafts.toLocaleString("vi-VN")} nang.
             Mình chia sẻ lại quá trình cấy tóc để lan tỏa năng lượng tích cực đến những anh em đồng hói, những người đã
             và đang quan tâm đến việc cấy tóc, hay đang tự ti vì không có tóc. Mong anh em có lại mái tóc trên đầu để
@@ -34,7 +34,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/#hanh-trinh"
-              className="inline-flex items-center gap-2 rounded-lg border border-primary bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-primary-soft"
+              className="inline-flex items-center gap-2 rounded-lg border border-primary bg-white px-5 py-3 text-sm text-primary hover:bg-primary-soft"
             >
               Xem tóc mình từng mốc
             </Link>
@@ -42,7 +42,7 @@ export function Hero() {
               href={site.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-primary bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-primary-soft"
+              className="inline-flex items-center gap-2 rounded-lg border border-primary bg-white px-5 py-3 text-sm text-primary hover:bg-primary-soft"
             >
               <FontAwesomeIcon icon={faTiktok} />
               Xem video TikTok

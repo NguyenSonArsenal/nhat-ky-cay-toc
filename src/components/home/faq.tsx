@@ -38,19 +38,19 @@ export function Faq() {
       <SectionHeading title="Câu hỏi thường gặp" />
       <div className="mt-8 divide-y divide-line border-y border-line">
         {faqs.map((f, i) => (
-          <details key={f.q} className="group py-3">
+          <details key={f.q} className="group py-2">
             <summary className="flex cursor-pointer list-none items-start gap-4 [&::-webkit-details-marker]:hidden">
-              <span className="w-7 shrink-0 text-xl leading-7 font-bold text-primary">{i + 1}</span>
-              <span className="flex-1 text-[17px] leading-7 font-semibold text-ink group-hover:text-primary">{f.q}</span>
-              <span className="text-xl leading-7 text-ink transition group-open:rotate-45">+</span>
+              <span className="w-5 shrink-0 text-sm leading-6 text-ink">{i + 1}</span>
+              <span className="flex-1 text-sm leading-6 text-ink">{f.q}</span>
+              <span className="text-xl leading-6 text-ink transition group-open:rotate-45">+</span>
             </summary>
-            <div className="mt-3 pl-11 text-[16px] leading-relaxed">
+            <div className="mt-1 pb-1 pl-9 text-sm leading-relaxed">
               <p>{f.a}</p>
               <Link
                 href={`/bai-viet/${f.slug}`}
-                className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink"
               >
-                Đọc bài chi tiết <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
+                Đọc bài chi tiết <FontAwesomeIcon icon={faChevronRight} className="text-[9px]" />
               </Link>
             </div>
           </details>

@@ -18,6 +18,36 @@ export type PostMeta = {
 
 const cover = (id: string) => `/images/tiktok/${id}.jpg`;
 
+// Vị trí cắt dọc (object-position) cho ảnh bìa ở lưới bài viết, để khung chữ TikTok trên ảnh
+// (vd "Nhật ký cấy tóc #60: Tóc cấy sau 2 tháng...") không bị cắt mất. Đo theo khung 3:2.
+// Ảnh nào không có ở đây thì cắt mặc định 50% 30%.
+const coverFocus: Record<string, number> = {
+  "7635082230238383380": 43, // #5 Ngày đầu chăm sóc tại nhà
+  "7636370492471151892": 0, // #8 Gội đầu cẩn thận
+  "7637338948250930452": 0, // #11 Đi xe bus
+  "7639266117839555861": 0, // #17 Cả ngày ăn vs đi soi tóc
+  "7643834446566657301": 88, // #29 Dùng mino
+  "7647373551804140821": 42, // #40 Tóc rụng rất nhiều
+  "7650498975174364436": 0, // #47 Rụng trắng 2 bên
+  "7651847477615709460": 6, // #50 6 méo chịu được
+  "7654014804973243668": 9, // #55 Tiêm PRP lần 1
+  "7656013842639752468": 0, // #60 Tóc cấy sau 2 tháng
+  "7660401265397992725": 0, // #72 2 bên chữ M trọc luôn
+  "7665310951930858773": 6, // #85 Có tín hiệu rất tốt
+  "7666708171423042837": 6, // #90 Những dấu hiệu tích cực
+  "7668341258640755988": 6, // #95 Tóc đang lên
+  "7672782720128306452": 6, // #105 Mình sài dầu gội nào
+  "7683528982536506644": 52, // #132 Tóc lên ổn định
+  "7688753879156034836": 49, // ngày 148 Lên ác
+  "7692857707140812052": 52, // #155 Ae cmt tóc ok k
+};
+
+export function coverPosition(src: string) {
+  const id = src.match(/(\d+)\.jpg$/)?.[1];
+  const y = id ? coverFocus[id] : undefined;
+  return `50% ${y ?? 30}%`;
+}
+
 export const posts: PostMeta[] = [
   {
     slug: "17-tuoi-va-32-tuoi",

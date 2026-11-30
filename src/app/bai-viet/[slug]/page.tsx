@@ -73,9 +73,7 @@ export default async function PostPage({ params }: PageProps<"/bai-viet/[slug]">
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <BackToList className="mb-5" />
-
-      {/* Banner */}
+      {/* Banner (breadcrumb trong banner đã có link về Blog, nút "Quay lại" chỉ đặt ở cuối bài) */}
       <header className="relative isolate flex min-h-[340px] items-end overflow-hidden rounded-3xl md:min-h-[420px]">
         <Image src={post.cover} alt={post.coverAlt} fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="-z-20 object-cover" />
         <div className="post-banner-overlay absolute inset-0 -z-10 bg-gradient-to-t from-primary-dark via-primary/80 to-primary/10" />
@@ -149,25 +147,21 @@ function PrevNext({ slug }: { slug: string }) {
   const prev = list[i + 1];
   const next = list[i - 1];
   if (!prev && !next) return null;
-  const card = "group flex flex-col gap-1 rounded-2xl border border-line bg-white p-4 transition hover:border-primary";
+  const card = "flex items-center gap-2 rounded-xl border border-line bg-white p-2";
   return (
     <nav aria-label="Bài trước và bài tiếp" className="mt-12 grid gap-4 sm:grid-cols-2">
       {prev ? (
-        <Link href={`/bai-viet/${prev.slug}`} className={card}>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-            <FontAwesomeIcon icon={faChevronLeft} className="text-[10px]" /> Bài trước
-          </span>
-          <span className="leading-snug font-semibold text-ink group-hover:text-primary">{prev.title}</span>
+        <Link href={`/bai-viet/${prev.slug}`} title={prev.title} className={card}>
+          <FontAwesomeIcon icon={faChevronLeft} className="shrink-0 text-[10px] text-ink" />
+          <span className="min-w-0 truncate text-sm text-ink">{prev.title}</span>
         </Link>
       ) : (
         <span className="hidden sm:block" />
       )}
       {next && (
-        <Link href={`/bai-viet/${next.slug}`} className={`${card} sm:items-end sm:text-right`}>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-            Bài tiếp <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
-          </span>
-          <span className="leading-snug font-semibold text-ink group-hover:text-primary">{next.title}</span>
+        <Link href={`/bai-viet/${next.slug}`} title={next.title} className={`${card} justify-end text-right`}>
+          <span className="min-w-0 truncate text-sm text-ink">{next.title}</span>
+          <FontAwesomeIcon icon={faChevronRight} className="shrink-0 text-[10px] text-ink" />
         </Link>
       )}
     </nav>

@@ -7,7 +7,6 @@ import { site } from "@/config/site";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5">
-      <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-sm font-extrabold text-white">NK</span>
       <span className="leading-tight">
         <span className="block font-bold text-ink">{site.name}</span>
         <span className="block text-[11px] text-muted">Chia sẻ chân thành</span>

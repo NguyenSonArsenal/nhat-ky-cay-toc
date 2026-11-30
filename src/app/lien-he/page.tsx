@@ -117,14 +117,14 @@ export default function ContactPage() {
               <a
                 href={c.href}
                 {...(c.external && { target: "_blank", rel: "noopener noreferrer" })}
-                className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
+                className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-md"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-soft text-lg text-primary transition group-hover:bg-primary group-hover:text-white">
-                  {c.icon ? <FontAwesomeIcon icon={c.icon} /> : <span className="text-[11px] font-extrabold">Zalo</span>}
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper text-lg text-ink transition group-hover:bg-ink group-hover:text-white">
+                  {c.icon ? <FontAwesomeIcon icon={c.icon} /> : <span className="text-[11px]">Zalo</span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs font-semibold tracking-wide text-muted uppercase">{c.label}</span>
-                  <span className="block truncate font-bold text-ink group-hover:text-primary">{c.value}</span>
+                  <span className="block text-xs tracking-wide text-muted uppercase">{c.label}</span>
+                  <span className="block truncate text-ink">{c.value}</span>
                 </span>
               </a>
             </li>
@@ -137,9 +137,11 @@ export default function ContactPage() {
         <SectionHeading title="Anh em có thể hỏi mình những gì" />
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {topics.map((t) => (
-            <li key={t.title} className="rounded-2xl border border-line bg-white p-6">
-              <FontAwesomeIcon icon={t.icon} className="text-2xl text-primary" />
-              <h3 className="mt-4 text-lg font-bold text-ink">{t.title}</h3>
+            <li key={t.title} className="rounded-2xl border border-line bg-white p-4">
+              <h3 className="flex items-center gap-2.5 text-lg font-bold text-ink">
+                <FontAwesomeIcon icon={t.icon} className="w-5 shrink-0 text-xl text-primary" />
+                {t.title}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed">{t.text}</p>
             </li>
           ))}
@@ -154,7 +156,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex items-end justify-between gap-4">
             <SectionHeading title="Tóc mình qua từng mốc" />
-            <Link href="/#hanh-trinh" className="hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline sm:inline-flex">
+            <Link href="/#hanh-trinh" className="hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark sm:inline-flex">
               Xem đủ các mốc <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
             </Link>
           </div>
@@ -178,7 +180,7 @@ export default function ContactPage() {
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="flex items-end justify-between gap-4">
           <SectionHeading title="Bài viết mới của mình" />
-          <Link href="/bai-viet" className="hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline sm:inline-flex">
+          <Link href="/bai-viet" className="hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark sm:inline-flex">
             Xem tất cả <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
           </Link>
         </div>

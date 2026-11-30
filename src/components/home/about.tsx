@@ -44,7 +44,7 @@ export function About() {
           </div>
           <Link
             href="/ve-minh"
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark"
           >
             Đọc thêm về mình <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
           </Link>

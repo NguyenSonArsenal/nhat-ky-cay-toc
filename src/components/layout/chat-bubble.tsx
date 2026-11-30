@@ -15,14 +15,14 @@ const contacts = [
 
 export function ChatBubble() {
   return (
-    <ul className="fixed right-3 bottom-[8.5rem] z-40 flex flex-col gap-3 md:right-6 md:bottom-[4.5rem]">
+    <ul className="fixed right-3.5 bottom-[8.5rem] z-40 flex flex-col gap-2 md:right-[22px] md:bottom-[4.5rem]">
       {contacts.map((c, i) => (
         <li key={c.label}>
           <a
             href={c.href}
             aria-label={c.label}
             {...(c.external && { target: "_blank", rel: "noopener noreferrer" })}
-            className="group relative grid h-12 w-12 place-items-center rounded-full border-2 border-primary bg-white text-lg text-primary shadow-lg transition hover:bg-primary-soft"
+            className="group relative grid h-10 w-10 place-items-center rounded-full border border-primary bg-white text-base text-primary shadow-lg transition hover:bg-primary-soft"
           >
             <span
               aria-hidden
@@ -30,7 +30,7 @@ export function ChatBubble() {
               style={{ animationDuration: "2s", animationDelay: `${i * 0.4}s` }}
             />
             <span className="relative">
-              {c.icon ? <FontAwesomeIcon icon={c.icon} /> : <span className="text-[11px] font-extrabold">Zalo</span>}
+              {c.icon ? <FontAwesomeIcon icon={c.icon} /> : <span className="text-[10px] font-extrabold">Zalo</span>}
             </span>
             <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow transition group-hover:opacity-100 md:block">
               {c.label}

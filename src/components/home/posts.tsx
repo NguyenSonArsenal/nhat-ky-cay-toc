@@ -2,66 +2,50 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import Link from "next/link";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { formatDate } from "@/lib/post-source";
 import { PinnedBadge } from "@/components/post/post-grid";
-import { ViewCount } from "@/components/post/view-count";
+import { coverPosition } from "@/content/posts";
 import { listedPosts } from "@/lib/tags";
 
+// Kiểu khối "Tin tức" của cellphones.com.vn: tiêu đề + "Xem tất cả" cùng hàng, thẻ gọn chỉ có ảnh và tên bài.
 export function Posts() {
   return (
     <section id="kinh-nghiem" className="mx-auto max-w-6xl px-4 pb-12">
-      <SectionHeading title="Bài viết mới nhất" />
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex items-center gap-4">
+        <h2 className="text-xl font-bold text-ink uppercase md:text-2xl">Bài viết mới nhất</h2>
+        <span aria-hidden className="h-5 w-px bg-line" />
+        <Link
+          href="/bai-viet"
+          className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary-dark"
+        >
+          Xem tất cả <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
+        </Link>
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         {listedPosts()
-          .slice(0, 6)
+          .slice(0, 8)
           .map((p) => (
             <Link
               key={p.slug}
               href={`/bai-viet/${p.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-md"
+              className="group flex flex-col rounded-xl bg-white p-2 shadow-[0_1px_6px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
             >
-              <span className="relative block aspect-video overflow-hidden bg-paper">
+              <span className="relative block aspect-[16/9] overflow-hidden rounded-lg bg-paper">
                 <Image
                   src={p.cover}
                   alt={p.coverAlt}
                   fill
-                  sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 90vw"
-                  className="object-cover object-[50%_30%] transition duration-300 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 270px, 45vw"
+                  className="object-cover transition duration-300 group-hover:scale-105"
+                  style={{ objectPosition: coverPosition(p.cover) }}
                 />
                 {p.pinned && <PinnedBadge />}
               </span>
-              <span className="flex flex-1 flex-col p-5">
-                <span className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="rounded-full bg-primary-soft px-2 py-0.5 font-semibold text-primary">
-                    {p.category}
-                  </span>
-                  <span className="flex gap-3 text-muted">
-                    <ViewCount slug={p.slug} />
-                    {formatDate(p.date)}
-                  </span>
-                </span>
-                <span className="mt-3 flex-1 font-semibold leading-snug text-ink group-hover:text-primary">
-                  {p.title}
-                </span>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  Đọc bài{" "}
-                  <FontAwesomeIcon
-                    icon={faChevronRight}
-                    className="text-[9px]"
-                  />
-                </span>
+              <span className="mt-2.5 line-clamp-3 px-0.5 pb-1 text-sm leading-snug text-ink">
+                {p.title}
               </span>
             </Link>
           ))}
       </div>
-      <Link
-        href="/bai-viet"
-        className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-      >
-        Xem tất cả bài viết{" "}
-        <FontAwesomeIcon icon={faChevronRight} className="text-[10px]" />
-      </Link>
     </section>
   );
 }

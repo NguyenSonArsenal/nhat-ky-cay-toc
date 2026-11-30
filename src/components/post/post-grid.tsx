@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ViewCount } from "@/components/post/view-count";
 import { Pagination } from "@/components/ui/pagination";
 import { PhotoSlot } from "@/components/ui/photo-slot";
-import type { PostMeta } from "@/content/posts";
+import { coverPosition, type PostMeta } from "@/content/posts";
 import { formatDate, getReadingMinutes } from "@/lib/post-source";
 import { tagHref } from "@/lib/tags";
 
@@ -33,7 +33,7 @@ export function PostGrid({
 
 function PostCard({ post: p, eager }: { post: PostMeta & { pinned?: boolean }; eager: boolean }) {
   return (
-    <li className="group rounded-2xl p-2 ring-1 ring-transparent transition hover:bg-white hover:ring-primary/30">
+    <li className="group rounded-2xl p-2 ring-1 ring-transparent transition hover:bg-white hover:ring-line">
       <Link href={`/bai-viet/${p.slug}`} className="block">
         <span className="relative block aspect-[3/2] overflow-hidden rounded-xl bg-paper">
           <Image
@@ -41,7 +41,8 @@ function PostCard({ post: p, eager }: { post: PostMeta & { pinned?: boolean }; e
             alt={p.coverAlt}
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
-            className="object-cover object-[50%_30%] transition duration-300 group-hover:scale-105"
+            className="object-cover transition duration-300 group-hover:scale-105"
+            style={{ objectPosition: coverPosition(p.cover) }}
             loading={eager ? "eager" : "lazy"}
           />
           {p.pinned && <PinnedBadge />}
@@ -51,13 +52,13 @@ function PostCard({ post: p, eager }: { post: PostMeta & { pinned?: boolean }; e
           <ViewCount slug={p.slug} />
           <span>{getReadingMinutes(p.slug)} phút đọc</span>
         </span>
-        <span className="mt-1.5 block text-lg leading-snug font-bold text-ink group-hover:text-primary">{p.title}</span>
+        <span className="mt-1.5 block text-sm leading-snug font-bold text-ink">{p.title}</span>
       </Link>
       <p className="mt-2 text-xs text-muted">
         {p.tags.map((t, j) => (
           <span key={t}>
             {j > 0 && ", "}
-            <Link href={tagHref(t)} className="hover:text-primary hover:underline">
+            <Link href={tagHref(t)} className="hover:text-primary">
               {t}
             </Link>
           </span>
@@ -72,7 +73,7 @@ function UpcomingCard({ title }: { title: string }) {
     <li className="p-2 opacity-70">
       <PhotoSlot label="Sắp có" className="aspect-[3/2] w-full" />
       <span className="mt-3 block text-sm text-muted">Đang viết</span>
-      <span className="mt-1.5 block text-lg leading-snug font-bold text-ink">{title}</span>
+      <span className="mt-1.5 block text-sm leading-snug font-bold text-ink">{title}</span>
     </li>
   );
 }

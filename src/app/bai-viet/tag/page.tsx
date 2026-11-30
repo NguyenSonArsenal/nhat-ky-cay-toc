@@ -15,15 +15,15 @@ export default function TagsPage() {
     <section className="mx-auto max-w-6xl px-4 pt-12 pb-12 md:pt-16">
       <Breadcrumb className="text-primary" items={[{ label: "Blog", href: "/bai-viet" }, { label: "Tag" }]} />
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">Tất cả tag</h1>
-      <ul className="mt-8 flex flex-wrap gap-3">
+      <ul className="mt-8 flex flex-wrap gap-2">
         {allTags().map((t) => (
           <li key={t.slug}>
             <Link
               href={tagHref(t.name)}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:border-primary hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-sm text-ink transition hover:border-ink"
             >
               {t.name}
-              <span className="rounded-full bg-primary-soft px-2 text-xs text-primary">{t.total}</span>
+              <span className="rounded-full bg-paper px-1.5 text-xs text-muted">{t.total}</span>
             </Link>
           </li>
         ))}
